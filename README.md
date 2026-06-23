@@ -1,36 +1,44 @@
 # MediaPipe Hand-Gesture to Speech Pipeline
 
-Academic Computer Vision project for real-time hand gesture recognition, finger counting, Morse encoding, text decoding, and speech output in a smart-glasses-inspired interaction scenario.
+A real-time Computer Vision prototype that converts hand gestures into Morse-based text and speech output through a desktop interface and live webcam runtime.
 
 ## Demo Preview
 
 ![Dashboard preview](assets/gui/hero_dashboard.png)
 
-## Project Overview
+## Demo
 
-This project combines hand tracking, gesture interpretation, Morse-based encoding, text decoding, and speech output inside a compact desktop prototype built in Python.
+- YouTube demo: [https://youtu.be/aonUtd7KMhQ?si=GLZkGS5FR3CsJ0ZU](https://youtu.be/aonUtd7KMhQ?si=GLZkGS5FR3CsJ0ZU)
+
+## Highlights
+
+- Real-time hand tracking with MediaPipe Hands
+- Finger-count-based gesture interaction
+- Morse encoding and text decoding pipeline
+- Speech output through text-to-speech
+- Desktop GUI for preview and runtime launch
+- Classic Computer Vision experiments for comparison and course demonstration
+
+## Why This Project
+
+This project was developed as an academic Computer Vision prototype to explore gesture-based interaction, real-time hand tracking, and alternative communication pipelines.
+
+Instead of aiming at full sign-language translation, it focuses on a simplified but technically explicit flow:
+
+`hand gesture -> finger count -> Morse-based encoding -> decoded text -> speech output`
 
 ## Pipeline
 
 `Camera -> MediaPipe Hands -> Finger Counting -> Morse Encoding -> Text Decoding -> Speech Output`
 
-## Features
+## Realtime Interaction Rules
 
-- Real-time hand tracking with MediaPipe Hands
-- Finger-count-based gesture interpretation
-- Morse encoding and text decoding pipeline
-- Speech output through text-to-speech
-- Desktop GUI for preview and runtime launch
-- Relative asset and model loading for easier portability
+The realtime runtime includes a few gesture rules in addition to basic finger counting:
 
-## Realtime Gesture Rules
-
-The realtime runtime includes a few interaction rules beyond simple finger counting:
-
-- A stable gesture is committed after roughly `250 ms`.
-- Gesture `5` is interpreted as a space in the realtime sequence.
-- Holding gesture `0` for about `2.5 seconds` clears the current sequence and decoded sentence.
-- Holding digits `1`, `2`, `3`, or `4` repeats the same digit after about `1.5 seconds`, then keeps repeating at the configured interval. This makes repeated digits possible without lowering the hand between each input.
+- A gesture is committed after a short stability window of about `250 ms`
+- Gesture `5` acts as a space
+- Holding gesture `0` for about `2.5 seconds` clears the current sequence and decoded sentence
+- Holding digits `1` to `4` repeats the same digit, making consecutive equal inputs possible without lowering the hand each time
 
 ## Tech Stack
 
@@ -41,6 +49,16 @@ The realtime runtime includes a few interaction rules beyond simple finger count
 - customtkinter
 - pyttsx3
 - Computer Vision
+
+## Repository Contents
+
+- `src/gesture_morse_speech/`: core application code
+- `experiments/`: classic Computer Vision demos
+- `docs/`: architecture and technical notes
+- `media/`: presentation slides and project media
+- `models/`: MediaPipe model asset
+- `run_app.py`: desktop GUI launcher
+- `run_realtime.py`: direct realtime runtime launcher
 
 ## Project Structure
 
@@ -101,13 +119,13 @@ python -m unittest tests.test_encoding
 
 This repository is structured as an academic prototype and portfolio-ready codebase. The focus is on clarity of pipeline, modularity, and reproducibility of the current project behavior.
 
-## Not a Full Sign-Language Translator
+## Scope
 
-This project does **not** implement full sign-language recognition or linguistic translation. Its interaction layer is simplified and based on finger-count patterns that are mapped into a Morse-like intermediate representation.
+This project is a gesture-based academic prototype. It does not implement full sign-language recognition or natural-language translation.
 
 ## Privacy / Face Anonymization
 
-For presentation material and visual assets, faces were anonymized using adaptive Gaussian blur proportional to face size. The configuration used was `blur_ratio = 0.35`, with a minimum kernel size of `45x45` and effective kernels ranging from `45x45` up to `159x159`, depending on face dimensions. This avoids a fixed blur size and provides more visually consistent anonymization across images.
+For presentation material and visual assets, faces were anonymized using adaptive Gaussian blur proportional to face size. The configuration used was `blur_ratio = 0.35`, with a minimum kernel size of `45x45` and effective kernels ranging from `45x45` up to `159x159`, depending on face dimensions.
 
 ## Media Placement
 
@@ -116,17 +134,11 @@ Recommended locations for project materials:
 - videos: `media/videos/`
 - PowerPoint slides: `media/slides/`
 
-## YouTube Demo
-
-- Demo video: [https://youtu.be/aonUtd7KMhQ?si=GLZkGS5FR3CsJ0ZU](https://youtu.be/aonUtd7KMhQ?si=GLZkGS5FR3CsJ0ZU)
-
 ## Limitations
 
-- This is **not** a full sign-language translation system.
-- It is an academic, gesture-based prototype.
-- The gesture-to-Morse mapping is simplified.
-- Robustness depends on lighting, camera placement, and hand visibility.
-- The current Morse mapping used by the project is not fully aligned with standard Morse code for several symbols. See [docs/MORSE_MAPPING.md](docs/MORSE_MAPPING.md).
+- The gesture-to-Morse mapping is simplified
+- Robustness depends on lighting, camera placement, and hand visibility
+- The current Morse mapping used by the project is not fully aligned with standard Morse code for several symbols. See [docs/MORSE_MAPPING.md](docs/MORSE_MAPPING.md)
 
 ## Documentation
 
